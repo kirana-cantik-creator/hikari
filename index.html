@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KIRANA HIKARI</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#c2307a">
+<style>
+:root{--bg:#fff8f3;--card:#fff;--tx:#2a2320;--mut:#8c7d74;--key:#f5ebe4;--ac:#e4572e;--acs:color-mix(in srgb,var(--ac) 16%,var(--card));--sz:1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#18120f;--card:#231a16;--tx:#f6ece4;--mut:#a8998f;--key:#32261f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#18120f;--card:#231a16;--tx:#f6ece4;--mut:#a8998f;--key:#32261f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;padding:12px 14px 96px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px}
+#logo{width:44px;height:44px;border-radius:12px}
+h1{margin:0;font-size:16px;letter-spacing:.16em;font-weight:800}h1 span{color:var(--ac)}
+.sub{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+.bd{background:var(--key);color:var(--mut);font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;margin-left:2px}
+.ib{border:0;background:var(--key);color:var(--tx);height:38px;min-width:38px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:600;font-family:inherit}
+.seg{display:flex;gap:6px;margin:10px 0}.seg button{flex:1;border:0;border-radius:12px;background:var(--key);color:var(--tx);height:38px;font-size:14px;font-weight:600}.seg button.on{background:var(--ac);color:#fff}
+select{width:100%;background:var(--key);color:var(--tx);border:0;border-radius:12px;padding:10px;font-size:14px;margin-bottom:8px}
+.kg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.kc{border:0;border-radius:14px;background:var(--card);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;font-family:inherit}
+.kc b{font-size:calc(26px*var(--sz));font-weight:500}.kc small{color:var(--mut);font-size:12px}.kc.e{background:transparent}.kc.hl{background:var(--acs)}
+.hint{color:var(--mut);font-size:13px;text-align:center}
+.qp{font-size:calc(72px*var(--sz));text-align:center;margin:14px 0 2px;line-height:1.2;word-break:break-all}
+.qs{text-align:center;color:var(--mut);font-size:15px;min-height:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.opt{min-height:56px;border:0;border-radius:16px;background:var(--card);color:var(--tx);font-size:17px;font-weight:600;padding:8px;font-family:inherit}
+.opt.good{background:#2e9e5b;color:#fff}.opt.bad{background:#d6453d;color:#fff}
+.fb{text-align:center;min-height:26px;font-size:16px;font-weight:600}
+.row2{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.st{color:var(--mut);font-size:13px;text-align:center;margin-top:10px}
+.card{background:var(--card);border-radius:24px;min-height:230px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.card .big{font-size:calc(54px*var(--sz));line-height:1.2;word-break:break-all}.card .kj{font-size:22px;color:var(--mut)}.card .ar{font-size:22px;font-weight:700}.card .ro{font-size:18px;color:var(--ac)}
+.lv{color:var(--mut);font-size:12px;text-align:center;margin:8px 0}
+.lst .it{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px}
+.lst .it div{flex:1}.lst .k{font-size:20px}.lst .m{color:var(--mut);font-size:13px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sc{background:var(--card);border-radius:18px;padding:14px;text-align:center}.sc b{display:block;font-size:26px;color:var(--ac)}.sc span{color:var(--mut);font-size:13px}
+.pb{background:var(--card);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:14px}.bar{height:8px;border-radius:6px;background:var(--key);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+nav div{display:flex;width:100%;max-width:480px;gap:4px}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:6px 0;font-size:11px;font-weight:600;border-radius:12px;font-family:inherit}nav button b{display:block;font-size:20px;font-weight:500}nav button.on{color:var(--ac);background:var(--acs)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#222;color:#fff;padding:8px 14px;border-radius:12px;font-size:13px;max-width:90%;text-align:center;display:none;z-index:30}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}.modal[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:480px;max-height:88vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.sh{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+.sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);font-weight:700;margin:16px 0 6px}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--key);font-size:15px}.rw select{width:55%;margin:0}
+.sw{display:flex;gap:8px}.sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;padding:0}.sw button.on{border-color:var(--tx)}
+#sMsg{width:100%;min-height:80px;border:0;border-radius:12px;background:var(--key);color:var(--tx);padding:10px;font:inherit;font-size:14px}
+.btns{display:flex;gap:8px;margin-top:8px}.lk{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:1;height:40px}
+.ct{color:var(--mut);font-size:13px;line-height:1.6;margin:8px 0 0}
+.tl{display:flex;gap:6px}.cvw{position:relative;aspect-ratio:1;max-width:340px;margin:10px auto;background:var(--card);border-radius:24px;overflow:hidden}.cvw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.gd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(70vw,230px);color:var(--ac);opacity:.18;pointer-events:none}
+.pb .k{font-size:20px;margin:4px 0}.pb .m{color:var(--mut);font-size:13px}.pb b{font-size:15px}
+.pb .m{white-space:pre-line}
+.seg{flex-wrap:wrap}.seg button{min-width:22%}
+.bn{background:var(--card);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--mut);margin-bottom:6px}.bn .bar{height:6px}
+.out{margin-top:12px;background:var(--key);border-radius:14px;padding:10px 14px}.or{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}.or b{text-align:right}
+.rw input:not([type=checkbox]){background:var(--key);color:var(--tx);border:0;border-radius:10px;padding:8px 10px;font-size:14px;width:45%;text-align:right;font-family:inherit}
+.pb.cur{border:2px solid var(--ac)}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><img id="logo" alt="Logo Kirana Hikari"><div><h1>KIRANA <span>HIKARI</span></h1><small class="sub">Belajar Bahasa Jepang</small></div><span class="bd" id="vb"></span></div><div class="tl"><button class="ib" id="bMaju" aria-label="Kemajuan">📈</button><button class="ib" id="bSet" aria-label="Pengaturan">⚙</button></div></header>
+<main id="main"></main>
+<nav><div id="nav"></div></nav>
+<div id="toast"></div>
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-label="Pengaturan">
+<div class="sh"><b>⚙ Pengaturan</b><button class="ib" id="mClose">Selesai</button></div>
+<div class="sec">Tampilan</div>
+<label class="rw">Tema<select id="sTheme"><option value="auto">Otomatis</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label>
+<div class="rw">Warna aksen<div class="sw" id="sAcc"></div></div>
+<label class="rw">Ukuran huruf Jepang<select id="sSize"><option value="0.85">Kecil</option><option value="1">Sedang</option><option value="1.2">Besar</option></select></label>
+<label class="rw">Bunyi benar / salah<input type="checkbox" id="sSnd"></label>
+<div class="sec">Target &amp; pengingat</div>
+<label class="rw">Target harian (jawaban atau kartu)<select id="sTD"><option>5</option><option>10</option><option>20</option><option>30</option></select></label>
+<label class="rw">Target mingguan (hari belajar)<select id="sTW"><option>3</option><option>5</option><option>7</option></select></label>
+<label class="rw">Jam pengingat<input type="time" id="sRem"></label>
+<div class="btns"><button class="ib lk" id="bIcs">Tambah pengingat ke kalender HP</button></div>
+<p class="ct">Pengingat memakai kalender HP (file .ics) sehingga tetap berbunyi walau aplikasi tertutup.</p>
+<div class="sec">Cadangan data</div>
+<div class="btns"><button class="ib lk" id="bkSave">Cadangkan</button><button class="ib lk" id="bkLoad">Pulihkan</button><input type="file" id="bkFile" accept=".json,application/json" style="display:none"></div>
+<div class="sec">Saran &amp; kontak</div>
+<textarea id="sMsg" placeholder="Tulis saran atau masukanmu di sini…"></textarea>
+<div class="btns"><a class="ib lk" id="lMail" target="_blank" rel="noopener">Kirim Email</a><a class="ib lk" id="lWa" target="_blank" rel="noopener">Kirim WhatsApp</a></div>
+<p class="ct">Email: Kiranaputrideni@gmail.com<br>WhatsApp: 0895320208440</p>
+<div class="sec">Tentang</div>
+<p class="ct">KIRANA HIKARI · Belajar Bahasa Jepang · Versi <span id="ver"></span><br>Pembuat: Kirana</p>
+<p class="ct"><b>Catatan versi</b><br>v05: frasa situasi + suara, latihan mendengar, kuis budaya, kalender libur dan festival, hitung gaji bersih dan biaya hidup, target belajar + pengingat kalender.<br>v04: menu Info (budaya Jepang, 33 istilah + kuis, beasiswa MEXT, kontak kedutaan, cara cek perusahaan penempatan resmi).<br>v03: menu Kerja (jalur kerja ke Jepang, info tes JLPT dan JFT-Basic, tips, tes mini + sertifikat latihan), 31 kosakata kerja dan darurat, tambah kata sendiri di Kamus.<br>v02: latihan menulis huruf, 50 kanji dasar, 13 pola kalimat + susun kalimat, kamus Jepang-Indonesia, kosakata jadi 120 kata, menu baru.<br>v01: tabel hiragana &amp; katakana dengan suara, latihan tebak huruf, kartu hafalan &amp; kuis kosakata (61 kata), kemajuan belajar.</p>
+</div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),VER='05',LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAABgFBMVEWhYFvcop7ho1yaaZOwjqPp3eiRLWbSXSzaalf90Gu6lWcKBnjep8j+zzteFVv7byUiCnC1KyDSa5n+6Y48HmpnRWi7o8R7VZP/AAD1ZmZ0dHSVcGjpYU37lkr//wBxKnHfME3wdUxaMmu/fz/9gj3/qlX7kEk0GG4AAIsAAP9/Pz9IDnFaLIKxPIL///++QS5PG2xtJW3+100AAABUI2vGN3KLJ3HKdmzyiE/9/P2TVmyRaGmrK3X+lyk4GmvOWG3mh2b6pk2yaGznZlTNRmrxuExvNmv+pzBxRmiudG6xR2n5xk6yV2ywN277iCj4xdnyeUn0lFCNNmuOSGvLZ2v+4kz+5Tx4Umn+ghv+3D5pHG2uGxmyJB3+tjbIh26QaF3aWFyZc2zieWTVl27PiImvhlqxhnWwhYnWqE/wutLhXVpaNml0J1uZea3ImVP+1m12R4rJWDLQmIjJt9Lt1uXXydwlDW1LDGy6NiTBLXfRZDH+zOBsOobIeYLmkmXVd1tNE8iDAAAAgHRSTlP8//j///////f//w////8KZf/////f//8BBAKrZacBAxahowRpA2SKCwEEav//Af////4A//////7//v////////7////+/////v/+///////+/////v/+/////////v7//v////7///7///////7//////////////////////5+i8ZwAABD6SURBVHjanZqJW9rausZDAopWa2vndren3WfffeZ7kxAhgodJEhMCyiQUVBQnsCpaq7W1rf7r5/3WSiBo933uc78+mqzp/a1vWCFWhcjQ7tHXg1+Fzh5s0zOhPzk5KbgNGnHvBXT3h9NopCP8+uCeK+SZ4Je/9+CJ0HdUbque+Vu3boeTeFN1+sITYty7C3gJ+UZfXVWN/h4zIcGNbXXPbdCAd0vdm2zGZkIQhL39vb2+AYF+A4iXtwH/HXnwpLe6Km4eJpPJQwv2JPk5+fkzvh5Dw2scsn7qTTbQrblTPj8LBJ49YUs3xdXV3pMHEPQDXkb+9peOutprYCHssdWAWcnHjx9Ts9FJdA6T7NaibpqRPERnIpnkDSm0cn5gsRkg91bVzl/+5johuOF5JapOgk0m00jI0vh6pmXxWw+Au2Fn8nBl5WAloLm0ZDLhqOIrN0wEeP7i3itHNazPmieZ1BpWoxuYkg5ZA8GI3wbArYQ3XVqBnSZld6322TRU59W9F89dwN9Jv5dIHCZlz5KHjcC3lZVvB9TnEzM9AKCdRnIw9+BA8i9OJHpE+DsH/CmC+EC/A5eHkyxy++BcSmpsAadDq2EmXQ1vQ/DWintLNUw3kR0QxFeQBuBPkQf7qwarvE5DHlrwHB5Maew+nkhYLsA65HxMdydSRViat7GkbPEyNlb3H0BciLz86xPkt9NhhLgm86m4SoFA10qyJtbENZgMgCnTDSH5PJMqzlsmY1GgS0odZPrJX19GBDggriawI05IHA4JOAwNt0EBIQKFiK7UwUU1n74mS+eU74BNHidWRbggRO7F1R7JxbkTCVP2Zptx+C6zDeNUWaRLSaYrXGowlxAgK256K7QD0kdtMHpPjd9DiOBAnHIjm4lENxi0O1yTVptxq8EiomGscQiz4gmLrh4QAUKC3fmabK1w+xYkxTi5IESeqAafIJ8ecP8oEe4COm4sNAgePT8g3KArxZINoMtyp1MQqLZZ+dG+ZEN9EhHu2as2myBLLr7bSSjeEouF5NA0EUCcvQbFkYKOi2kCwXbgTU7YCZvpHxysMACk7wn/6Kmui1MrPILdhJ01h4S4dWhin/v7HVROYn+fjnVnfz9uWSYi1mh4mzGhn83aB+TD+RTLnKX2/iH86hgKn0D6YB/YmGZ7iTDjcUhh6/uT+6i9zuSkjd2jQQVgYdD0omnTuoSpSVNTU0G+QcVwfhUEtS+DoGjK1DdWABKf6iWCjk0De98Xg91gF1WAr25QhCNxemBbrn6VbauqUD0pikySmiL3VUGw1T30wOTvUwge2CgeO5uw4+S7yaKP8yF1A4G2KOowUWzjMEkddpowgaTifPtcaWDynmoLbbVtmkoLzVbL/K7IdKdUMRsnAvoIAwJuS919ffn9wJb1/W7XRj9lAtMS2FC2ylQG1lJME+IEqMarJnUAMRiMZ8l/0o8n9oPBfRHyy8vL/4bhgoZOvZ0EESiK2fiovKKYkB0AYMTw8032aMLBStjdYH/5PRf3DIjl/lkXfmIKPQGsUX2Ta/oBdxnxjm3bpN/VXfkl11yE3iUCJnXioysHgrcA6KmMzEOUJxF+7NYvP0C8X+5KmIJM+FdVfHIEwGmrxH02dMM0q/bkTiCoM32S3djYmJ7Gtw2OACEY2Jm04yilkdB4VoE4ANmWUvFhPTegH0/YO4Ey1yfdjemrjx/HGWKDE8qBMzuBTZm3Nw+VitLKegA+Wo0XCkM3TIsA3R13//++WnIc58va2kfHcJbGl10fdrpSAmfdHG4eGlV3j6MAWLTiY1RJX+qOE2BpaXwdyo6Dy5XqqONr6+vLRHg/TolmkwfqleigFD1AdJiiaLTiTqbilrptrr/xEZKZkwkCnMCR9fV1lofl92JXoiMziItfawjwGYsWBRP1h+O6/J7pbyytk/QJA5yU1x6ujU9zwnK3izpK8KCzHQ7tpwCXgYhm9/fPdlwHNhy48GWCAej7+hdjeoO7sHM2iUKt3lH/XwBEMCtEYCVK+oajr62tlVmIHpVxq6sGVSsAOg60u/3oHwDGoncILEhZyYvQtKM6X67Ek0cAhB+dZD5+PFEdh7lApy2bYIQ7MmMEiK3adwFRAmTt7u4yj9BSOZMpi7D/QTHRNYP2Eo/RcrtrZ1l67wLs1Ziwo+5kYQVYPp/HPDaTA6Q2B0xTDa0jMHTxrmsfpzdYEnwAWl2FDKmRKsQJYMf8Zme52YMcb3DALWOAJZbl9v5g0aiUC8jeBeARub8jBkQXcPXwCwyquD5k33G9cgGYtoNKddf5pTwPYrGfuABC2/NgwzCciZMMqn/n0aOPeFqcTEw4hldGzAP7Jw7EYgS4hge12iAJ+WKxwsyXA5wCZ2Jigo6XyAA4CicTqKLRHJAVi/lBCqC6o16jimLR4s+qqOCrIjyFJk5ukIgJ7gFwjgdgVVQYraIx9lWMQhyA2tiC33wAadd7UhCAzu+jYYhUxy3TXckHYAoLs3g3CvxrYazGALHowh0CACDsnnkn2XHYA+jq0QkHnBjj4/wc4CTv2oW8C2ACRf6GNVUc4x7EFhZ+QqgWUEeBa/dZNK1mUD1rGQSfARxjfe0LfxZdB3baIAz1FwLfDsi+zf4RYAGpQpLsdvvszIsR4vOQdu4C1AzixSN0dtZuo4ZQIUV3+cEKA6xIAwAfmZ2VXHHvINo/dvkH8scvSPDaFwexP6HH6tUVgOPMAX33h+09CgqoQRJiP+Z8m11Y8AP+NfUN76X5FKzglmwh+2N3l14plugTbG3cQOU4J1drD9fpWbF2RYDx3d0f2YJbmgVaDcgsXkIDs5D1AYpT9Ga9m2JGO6lQmOACz8KXtYfjVKywzMM1Zl/YZ/I1OYD5dAIKKdfyPFweoIawFGfZjyY/+HiRh4pcOGNvFUvjV/y1gghokHlvFXDADU0x7wJq9C2HPlamaiyHZoD9aEIDxaKbaGzJxvPobJlX0hJHuMYraPkMz6EY6bsJLuZSPstBXEiraSIGzle+wYFccVhJxbzd3tnZ5WkYfbHz3uwwuENFOgBwRM1zBOJ4FqVZI4C0zPHIuTMLdqzdzv5Aov/g3RT6P35kY+1YrDBYRDdzOQ+RxrOIA9CR+7rw9evc3FcYTc3X6HlbKNRAQB7uvl0j/tCvoaAxsZZn+rQYCoRgDA9QS+WgPDe0hWIKi7AxVF8tdoazpA9+PGA/IKCVRvePGlVQAVNjqeKCTwBiORYiBsjl5kbta449zfOskgqxNiUiPfoTTprCjwjSAS4yb2O3VeZyOQKk1djX2yNsfq1Ils+zICMRgcC1rtNPN7p+HQgg/DEMZNknSLHIV9zZaAxJ3r4DSMXSNHuOAYoU4izWt0WI7p4FAme4BERAazRS4LMYIR1LjQSaANt3ALlaehtyNdwyD9hjBh9PqNhYGwTot2OozRrvzzIHitgWkIEAKvEuYHtk+9uQT6dTrIGVKUojPfva0MQu2/QJXovttOnpRs/cWp7kmeMBHKXQlD9O27cBuVh6G9vYHkxK1WrskzqfbWPPtRpORgyftTW0WHehVksNFrP/CTk/yI0C0gDkmFF00umDbyvnAepx9bFDUkJC2UOcnQ2qrBh7Q8jXXAItmOX/mZJGskkNX9tI8gCA6KSxf9pFwOuh5VRJKHWcJaYcY4/yGp1eIrAp3g5nV/DACUDF7WEA3QPQ9tPplRAAs7wH+diu8bVhUazxkMRSeQAKsZsYH6lhUirnWgrxZTI1zwMdgNIcE2MDaen0+6mUy1Va+Kmf3sgrxWiL7s1qPgdAqsD+PyCfv4mZ6I5iJv28C0JRofacp5Mm6FyJAXQAYm53TRY2BblYkTc3BRP3m5qi8d8WmHIUhC3FREOr5GJVjd+wBXiSKRa1i7mcR9gGQHcBtbTXmZedumq25H59uqfhvmm2rHq9Pl2vN/tyJZcryL16s77ZAsDCjSDnNWfakWtYaFC7lRoS0jXPg4F+LYd5TUeBfr0vmxruzZZJv3boOyrJ5ipoqc2eXAxXrSYGEB+jbgBQMZtsYJhN2i/3IDPUT9FGHIX0L/M12QXUe7K82WzuYbUs1B2jqZpRDqjvXWocIO/xgUrYT8gAUB4AUniIM0CvCf1q2g+4FJj/NCxWKTThitVsGqpqygxQwKUXp+Cxj8rUAJARMi5gm/RTOYiq2OxlHhXqAZrGpkC30Q+K1azvMck8AHWhP81btQqjOnVRzofZZ9n29Sjgept1f2AAFQmt+gBqc7qOO9QKAqFal0K9aUUZAIE3RQAKyJpqXu7RwIfUkDAAXIe3mDEAYomgVPTUwANnT2wCmkPJNJ14VVDrk60oOXPZr/cBUKKK0zQwQP5tuRZOXw8Bi1tDQN0xUYogpIY5uJSRF0FRhLraRNU2qdKqBLCoqAxN3qyrdT6g5T+4YotDDzx91wNFxoZ7suKVabOnKJRSWe43VbHX6xlqc/OSRZ1CQwO9ptrjA3FloLboAspbH1zbWtyCB3TQevW6qPF7EwHT6IDVN5Um4g2jrstqHT5VFbjkyBYFVZYv2XXrgye4VXYBix4BgL4BuarcF509ulcU0zD25A9RCxfBMDaVmy0BAyL6nU1Fl9HXkzcNQ1BKpSxbXVzc8tQIUFbLHxYHtqXQDrMlk/86RpaVCnUoW3nqoMGqvrioeKNVnQ9TR6F0c0PLZGGg9gHiQljN+ACL7iwtv8WWVhiwqgwgslYtCey3IvlwO6a4v7lR8lsC3Zvhm/DWUOxDRg0L7xzHr6/ruhwMhU7HSspxKCS1Wk/RUJSL0Cct35IuQheaWTp6FroISUopI2gXoVDo4uLpqbwo/PMi9FS+0fWST85x3gm/GKqvi/5vWv40P/9srHQ/OD8fbLUu5udPFXN+PqRcSvN0r4dpwvyFvFUWtHnXTqPC9/n5cwL4CCXV+EV4iziN6HsABYDjVusTA4Tmz0k/9L1V8mS/j7G7kCRhyqcWAS4YQB/IQfqtEAmrxog+A5zeV+5LDEAetODBOdfH+NHx/PxTeCfrBDiX758SYGwIGBAMNRwRIoiR7tdngKfBYBDSx4rCaCbbM5KB4Rv5AvE6h3L4hgCaDHTwvs8Dj6AjQgC8xXWxRP98ANdGAdL9m7JeJqVPlKBnY2EK1vk52powAmBycEB/GxFmyIXyYqnk6pcZ4OLp1NPz24Dz7wqGW0FCISxPW4LibkS6LLmAsksolZABODAjPH/xVlSd4f71Es9BizbpAo4oB08pB0o5LIew40+fqK5YdZ0es4xzQLisD3xwVPHti+dC5EXkl4xqlPQyNw54NqYf3QLInGBKwwBesv77IHySeZLDQxlDzfwCcSES+XPknaEagwHuwS0AylS7ZITHU0ipJEkYvbikfiVOPp1enjLAYKOQfAdpAjz/8/N3jkcolfweBHGG3RyElMplkMKNW/lo7OjynA4INUSq2wv5lLwJl0qevvMOwvw34m9mZl47quM6UJKfHR//U9CV0+Pj76YiHR/j5ev4WJJLwiUasGdUrWxYpv7yDS7HMp9T4i5A7vWLmTfeHw3MRF4QIcP0deHo6GispIePju6bomDeR4O6BD5CFtbZ8NGYcHT/qJDJFGh4jL4xgXKG6UN28GcPM5Hnr/EO4pQH1UqWMTIZfA07sJRMvzXF3wMBbF81Xj/n+t4fbrx5E/ldxIDrBTM9wxePlwY2yNPtOYM27V51xN9JcfRPT/4rMvM7DaoO3xRtnlnGZ3/U43UZTCDz+wzk7vzxDLpmfhMz3t/O/D/NyYi/zUSG+j4Aiomy8dtrcWRv/zcP3D7x9W9M5M1Q9T+XekeVGvSaCQAAAABJRU5ErkJggg==';
+const iso=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return iso(d)};
+const ld=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return d}};
+const sv=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+const S=ld('kh_s',{theme:'auto',acc:'#e4572e',size:1,snd:true,tgtD:10,tgtW:5,rem:'19:00'});
+const P=ld('kh_p',{box:{},ok:0,tot:0,best:0,run:0,streak:0,last:''});
+const sh=a=>a.sort(()=>Math.random()-.5),pick=a=>a[Math.floor(Math.random()*a.length)];
+/* ---- data ---- */
+const KR=['a i u e o','ka ki ku ke ko','sa shi su se so','ta chi tsu te to','na ni nu ne no','ha hi fu he ho','ma mi mu me mo','ya _ yu _ yo','ra ri ru re ro','wa _ _ _ wo','n _ _ _ _'];
+const KH=['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','や_ゆ_よ','らりるれろ','わ___を','ん____'];
+const DR=['ga gi gu ge go','za ji zu ze zo','da ji zu de do','ba bi bu be bo','pa pi pu pe po'];
+const DH=['がぎぐげご','ざじずぜぞ','だぢづでど','ばびぶべぼ','ぱぴぷぺぽ'];
+const kata=c=>String.fromCharCode(c.charCodeAt(0)+96);
+function kana(g,sc){const H=g==='d'?DH:KH,R=g==='d'?DR:KR,o=[];H.forEach((row,i)=>{const r=R[i].split(' ');[...row].forEach((c,j)=>o.push(c==='_'?null:{c:sc==='k'?kata(c):c,r:r[j]}))});return o}
+const V=[['Salam',[['こんにちは','konnichiwa','halo / selamat siang'],['おはよう','ohayou','selamat pagi (akrab)'],['こんばんは','konbanwa','selamat malam'],['さようなら','sayounara','selamat tinggal'],['ありがとう','arigatou','terima kasih'],['すみません','sumimasen','permisi / maaf'],['ごめんなさい','gomennasai','maaf'],['おねがいします','onegaishimasu','tolong / mohon bantuannya','お願いします'],['はい','hai','ya'],['いいえ','iie','tidak'],['おやすみなさい','oyasuminasai','selamat tidur'],['いただきます','itadakimasu','ucapan sebelum makan']]],
+['Angka',[['いち','ichi','satu','一'],['に','ni','dua','二'],['さん','san','tiga','三'],['よん','yon','empat','四'],['ご','go','lima','五'],['ろく','roku','enam','六'],['なな','nana','tujuh','七'],['はち','hachi','delapan','八'],['きゅう','kyuu','sembilan','九'],['じゅう','juu','sepuluh','十'],['ひゃく','hyaku','seratus','百'],['せん','sen','seribu','千'],['まん','man','sepuluh ribu','万'],['ゼロ','zero','nol']]],
+['Makanan',[['みず','mizu','air','水'],['ごはん','gohan','nasi / makanan'],['さかな','sakana','ikan','魚'],['にく','niku','daging','肉'],['たまご','tamago','telur','卵'],['くだもの','kudamono','buah','果物'],['おちゃ','ocha','teh','お茶'],['りんご','ringo','apel'],['パン','pan','roti'],['コーヒー','koohii','kopi'],['ぎゅうにゅう','gyuunyuu','susu','牛乳'],['やさい','yasai','sayur','野菜'],['たべもの','tabemono','makanan','食べ物'],['のみもの','nomimono','minuman','飲み物']]],
+['Orang',[['わたし','watashi','saya','私'],['ともだち','tomodachi','teman','友達'],['かぞく','kazoku','keluarga','家族'],['おかあさん','okaasan','ibu','お母さん'],['おとうさん','otousan','ayah','お父さん'],['せんせい','sensei','guru','先生'],['がくせい','gakusei','pelajar / mahasiswa','学生']]],
+['Tempat & benda',[['ほん','hon','buku','本'],['くるま','kuruma','mobil','車'],['いえ','ie','rumah','家'],['がっこう','gakkou','sekolah','学校'],['えき','eki','stasiun','駅'],['みせ','mise','toko','店'],['でんわ','denwa','telepon','電話']]],
+['Sifat',[['おおきい','ookii','besar','大きい'],['ちいさい','chiisai','kecil','小さい'],['あたらしい','atarashii','baru','新しい'],['たかい','takai','mahal / tinggi','高い'],['おいしい','oishii','enak','美味しい'],['かわいい','kawaii','imut / lucu','可愛い'],['たのしい','tanoshii','menyenangkan','楽しい']]],
+['Hari',[['げつようび','getsuyoubi','Senin','月曜日'],['かようび','kayoubi','Selasa','火曜日'],['すいようび','suiyoubi','Rabu','水曜日'],['もくようび','mokuyoubi','Kamis','木曜日'],['きんようび','kinyoubi','Jumat','金曜日'],['どようび','doyoubi','Sabtu','土曜日'],['にちようび','nichiyoubi','Minggu','日曜日']]],
+['Waktu',[['きょう','kyou','hari ini','今日'],['あした','ashita','besok','明日'],['きのう','kinou','kemarin','昨日'],['いま','ima','sekarang','今'],['あさ','asa','pagi','朝'],['ひる','hiru','siang','昼'],['よる','yoru','malam','夜']]],
+['Warna',[['あか','aka','merah','赤'],['あお','ao','biru','青'],['しろ','shiro','putih','白'],['くろ','kuro','hitam','黒'],['きいろ','kiiro','kuning','黄色'],['みどり','midori','hijau','緑']]],
+['Hewan',[['いぬ','inu','anjing','犬'],['ねこ','neko','kucing','猫'],['とり','tori','burung','鳥'],['うま','uma','kuda','馬']]],
+['Tubuh',[['あたま','atama','kepala','頭'],['かお','kao','wajah','顔'],['め','me','mata','目'],['みみ','mimi','telinga','耳'],['くち','kuchi','mulut','口'],['て','te','tangan','手'],['あし','ashi','kaki','足']]],
+['Alam',[['そら','sora','langit','空'],['あめ','ame','hujan','雨'],['やま','yama','gunung','山'],['かわ','kawa','sungai','川'],['うみ','umi','laut','海'],['はな','hana','bunga','花'],['き','ki','pohon','木'],['ゆき','yuki','salju','雪'],['かぜ','kaze','angin','風']]],
+['Tanya & penunjuk',[['なに','nani','apa','何'],['どこ','doko','di mana'],['いつ','itsu','kapan'],['だれ','dare','siapa','誰'],['いくら','ikura','berapa harga'],['これ','kore','ini'],['それ','sore','itu (dekat lawan bicara)'],['あれ','are','itu (jauh)']]],
+['Kerja',[['しごと','shigoto','pekerjaan','仕事'],['かいしゃ','kaisha','perusahaan','会社'],['きゅうりょう','kyuuryou','gaji','給料'],['やすみ','yasumi','libur / istirahat','休み'],['ざんぎょう','zangyou','lembur','残業'],['かいぎ','kaigi','rapat','会議'],['けいやくしょ','keiyakusho','surat kontrak','契約書'],['ざいりゅうカード','zairyuu kaado','kartu izin tinggal','在留カード'],['パスポート','pasupooto','paspor'],['ビザ','biza','visa'],['じょうし','joushi','atasan','上司'],['どうりょう','douryou','rekan kerja','同僚'],['ちこく','chikoku','terlambat','遅刻'],['けっせき','kesseki','tidak hadir','欠席'],['あんぜん','anzen','keselamatan / aman','安全'],['しゅっきん','shukkin','berangkat kerja','出勤'],['ほうこく','houkoku','laporan','報告'],['れんらく','renraku','kabar / kontak','連絡'],['そうだん','soudan','konsultasi','相談']]],
+['Frasa kerja',[['おつかれさまです','otsukaresama desu','ucapan antar rekan kerja (terima kasih atas kerja kerasnya)','お疲れ様です'],['よろしくおねがいします','yoroshiku onegaishimasu','mohon bantuan / mohon kerja samanya','よろしくお願いします'],['わかりました','wakarimashita','saya mengerti'],['わかりません','wakarimasen','saya tidak mengerti'],['もういちどおねがいします','mou ichido onegaishimasu','tolong ulangi sekali lagi','もう一度お願いします'],['ゆっくりおねがいします','yukkuri onegaishimasu','tolong pelan-pelan','ゆっくりお願いします'],['しつれいします','shitsurei shimasu','permisi (masuk / pamit)','失礼します'],['おさきにしつれいします','osaki ni shitsurei shimasu','permisi, saya pulang duluan','お先に失礼します']]],
+['Darurat',[['たすけて','tasukete','tolong!','助けて'],['きゅうきゅうしゃ','kyuukyuusha','ambulans','救急車'],['びょういん','byouin','rumah sakit','病院'],['けいさつ','keisatsu','polisi','警察']]],
+['Kata kerja',[['たべる','taberu','makan','食べる'],['のむ','nomu','minum','飲む'],['いく','iku','pergi','行く'],['くる','kuru','datang','来る'],['みる','miru','melihat','見る'],['きく','kiku','mendengar','聞く'],['はなす','hanasu','berbicara','話す'],['よむ','yomu','membaca','読む'],['かく','kaku','menulis','書く'],['かう','kau','membeli','買う'],['ねる','neru','tidur','寝る'],['おきる','okiru','bangun','起きる']]]];
+const cats=()=>[...new Set(W.map(x=>x.c))];
+const W=[];V.forEach(([c,l])=>l.forEach(x=>W.push({k:x[0],r:x[1],a:x[2],j:x[3]||'',c,id:x[0]})));
+let CUS=[];try{CUS=JSON.parse(localStorage.getItem('kh_c')||'[]')}catch(e){}
+CUS.forEach(x=>W.push(x));
+/* ---- suara ---- */
+let ac=null;
+function beep(f,d,t,v,t0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;const s=ac.currentTime+(t0||0);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+function tone(ok){if(!S.snd)return;if(ok){beep(659,.12,'sine',.25);beep(880,.2,'sine',.25,.1)}else beep(180,.3,'sawtooth',.15)}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
+function speak(t){try{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast('Suara tidak didukung di perangkat ini');return}const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const vs=ss.getVoices(),v=vs.find(x=>/^ja/i.test(x.lang));if(v)u.voice=v;else if(vs.length)toast('Suara Jepang belum ada di HP. Pasang lewat Setelan, Teks ke ucapan.');u.rate=.85;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('Suara gagal diputar')};ss.cancel();setTimeout(()=>ss.speak(u),60)}catch(e){}}
+/* ---- progres ---- */
+function touch(){const t=iso();P.log=P.log||{};P.log[t]=(P.log[t]||0)+1;const ks=Object.keys(P.log).sort();while(ks.length>60)delete P.log[ks.shift()];if(P.last!==t){P.streak=P.last===yday()?(P.streak||0)+1:1;P.last=t}}
+function rec(ok){P.tot++;if(ok){P.ok++;P.run=(P.run||0)+1;if(P.run>P.best)P.best=P.run}else P.run=0;touch();sv('kh_p',P)}
+const box=x=>P.box[x.id]||0,hafal=x=>box(x)>=3;
+/* ---- UI helper ---- */
+const ST={scr:'huruf',sc:'h',grp:'b',lset:'h',vt:'kartu',cat:'Semua',last:'',sub:{huruf:'tabel',kanji:'daftar',kalimat:'pola',kerja:'jalur',istilah:'daftar'},gq:'',q:''};
+function seg(el,o,cur,fn){o.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;if(v===cur)b.className='on';b.onclick=()=>fn(v);el.appendChild(b)})}
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const btn=(t,f,c)=>{const b=mk('button',c||'ib',t);b.onclick=f;return b};
+function quiz(m,q){let done=0;const w=mk('div');const op=mk('div','opts'),fb=mk('div','fb'),r2=mk('div','row2');
+const nx=btn('Lanjut ▶',()=>render());nx.hidden=true;
+w.append((()=>{const e=mk('div','qp',q.p);e.style.fontSize=q.p.length>24?'20px':q.p.length>6?'calc(34px*var(--sz))':'';return e})(),mk('div','qs',q.s||''),op,fb,r2);if(q.say)r2.append(btn('🔊 Dengar',()=>speak(q.say)));r2.append(nx);m.appendChild(w);if(q.auto)setTimeout(()=>speak(q.say),400);
+q.o.forEach(o=>{const b=mk('button','opt',o);b.onclick=()=>{if(done)return;done=1;const ok=o===q.a;rec(ok);if(q.cb)q.cb(ok);[...op.children].forEach(x=>{x.disabled=true;if(x.textContent===q.a)x.classList.add('good')});if(!ok)b.classList.add('bad');fb.textContent=ok?'✅ Benar!':'❌ Jawaban: '+q.a;tone(ok);if(q.say)speak(q.say);nx.hidden=false};op.appendChild(b)})}
+/* ---- layar ---- */
+function vTabel(m){const s1=mk('div','seg'),s2=mk('div','seg'),g=mk('div','kg');m.append(s1,s2,g);
+seg(s1,[['h','Hiragana'],['k','Katakana']],ST.sc,v=>{ST.sc=v;render()});seg(s2,[['b','Dasar'],['d','Dakuten']],ST.grp,v=>{ST.grp=v;render()});
+kana(ST.grp,ST.sc).forEach(x=>{const b=mk('button','kc');if(!x){b.classList.add('e');b.disabled=true}else{b.append(mk('b','',x.c),mk('small','',x.r));b.onclick=()=>{speak(x.c);b.classList.add('hl');setTimeout(()=>b.classList.remove('hl'),400)}}g.appendChild(b)});
+m.appendChild(mk('p','hint','Ketuk huruf untuk mendengar bunyinya.'))}
+function genKana(){let pool=[];const sc=ST.lset==='m'?['h','k']:[ST.lset];sc.forEach(s=>['b','d'].forEach(g=>pool=pool.concat(kana(g,s).filter(Boolean))));
+const x=pick(pool),d=[...new Set(pool.map(p=>p.r).filter(r=>r!==x.r))];return{p:x.c,s:'Bacaannya?',o:sh([x.r,...sh(d).slice(0,3)]),a:x.r,say:x.c}}
+function stat(m){m.appendChild(mk('div','st','Benar '+P.ok+' dari '+P.tot+' · Beruntun '+(P.run||0)+' · Rekor '+P.best))}
+function vLatihan(m){const s=mk('div','seg');m.appendChild(s);seg(s,[['h','Hiragana'],['k','Katakana'],['m','Campur']],ST.lset,v=>{ST.lset=v;render()});quiz(m,genKana());stat(m)}
+function genVocab(pool){const x=pick(pool),d=[...new Set(W.map(p=>p.a).filter(a=>a!==x.a))];return{p:x.k,s:x.j,o:sh([x.a,...sh(d).slice(0,3)]),a:x.a,say:x.k}}
+function vKata(m){const s=mk('div','seg'),c=mk('select');m.append(s,c);
+seg(s,[['kartu','Kartu'],['kuis','Kuis'],['dengar','Dengar'],['daftar','Daftar']],ST.vt,v=>{ST.vt=v;render()});
+['Semua',...cats()].forEach(n=>{const o=mk('option','',n);o.value=n;c.appendChild(o)});c.value=ST.cat;c.onchange=()=>{ST.cat=c.value;render()};
+const pool=ST.cat==='Semua'?W:W.filter(x=>x.c===ST.cat);
+if(ST.vt==='kuis'){quiz(m,genVocab(pool));stat(m);return}
+if(ST.vt==='dengar'){quiz(m,Object.assign(genVocab(pool),{p:'🔊',s:'Dengarkan, lalu pilih artinya',auto:1}));stat(m);return}
+if(ST.vt==='daftar'){const l=mk('div','lst');pool.forEach(x=>{const it=mk('div','it'),d=mk('div');d.append(mk('div','k',x.k+(x.j?'  ('+x.j+')':'')),mk('div','m',x.r+' · '+x.a));it.append(d,mk('span','',hafal(x)?'✅':''),btn('🔊',()=>speak(x.k)));l.appendChild(it)});m.appendChild(l);return}
+const ws=pool.map(x=>5-Math.min(4,box(x)));let r=Math.random()*ws.reduce((a,b)=>a+b,0),i=0;while(i<pool.length-1&&(r-=ws[i])>0)i++;let x=pool[i];if(x.id===ST.last&&pool.length>1)x=pool[(i+1)%pool.length];
+const cd=mk('div','card'),bk=mk('div','row2');bk.hidden=true;m.append(cd,mk('div','lv','Level hafalan: '+box(x)+' / 5 · ketuk kartu untuk membalik'),bk);
+const front=()=>{cd.innerHTML='';cd.append(mk('div','big',x.k));if(x.j)cd.append(mk('div','kj',x.j))};
+front();let fl=0;cd.onclick=()=>{fl=!fl;if(fl){cd.innerHTML='';cd.append(mk('div','big',x.k),mk('div','ro',x.r),mk('div','ar',x.a));bk.hidden=false;speak(x.k)}else{front();bk.hidden=true}};
+const go=n=>{P.box[x.id]=n;ST.last=x.id;touch();sv('kh_p',P);render()};
+bk.append(btn('Belum hafal',()=>go(0)),btn('Hafal ✔',()=>go(Math.min(5,box(x)+1))))}
+function vMaju(m){const alive=P.last===iso()||P.last===yday(),n=W.filter(hafal).length,acc=P.tot?Math.round(P.ok/P.tot*100):0;const g=mk('div','gr');
+[[n+' / '+W.length,'kata hafal'],[acc+'%','akurasi kuis'],[alive?P.streak:0,'hari beruntun'],[P.best,'rekor jawaban benar'],[P.wr||0,'huruf ditulis'],[todayN()+' / '+S.tgtD,'target hari ini'],[weekDays()+' / '+S.tgtW,'hari belajar minggu ini'],[(P.simBest||0)+' / 10','skor tes mini terbaik']].forEach(([a,b])=>{const c=mk('div','sc');c.append(mk('b','',a),mk('span','',b));g.appendChild(c)});m.appendChild(g);
+cats().forEach(c=>{const l=W.filter(x=>x.c===c),h=l.filter(hafal).length,p=mk('div','pb');p.append(c+' · '+h+' / '+l.length);const b=mk('div','bar'),i=mk('i');i.style.width=Math.round(h/l.length*100)+'%';b.appendChild(i);p.appendChild(b);m.appendChild(p)});
+let ask=0;const rs=btn('Reset kemajuan',()=>{if(!ask){ask=1;rs.textContent='Ketuk lagi untuk menghapus';return}P.box={};P.ok=P.tot=P.best=P.run=P.streak=0;P.last='';sv('kh_p',P);render()});rs.style.cssText='margin-top:14px;width:100%';m.appendChild(rs)}
+const TABS=[['huruf','あ','Huruf'],['kata','📇','Kata'],['kanji','漢','Kanji'],['kalimat','💬','Kalimat'],['kamus','🔍','Kamus'],['kerja','🗾','Info']];
+function render(){const m=$('#main');m.innerHTML='';m.appendChild(bn());({huruf:vHuruf,kata:vKata,kanji:vKanji,kalimat:vKalimat,kamus:vKamus,kerja:vKerja,maju:vMaju})[ST.scr](m);const n=$('#nav');n.innerHTML='';TABS.forEach(([k,i,l])=>{const b=mk('button',k===ST.scr?'on':'');b.append(mk('b','',i),l);b.onclick=()=>{ST.scr=k;render();scrollTo(0,0)};n.appendChild(b)})}
+const KJ=[['一','ichi','hito(tsu)','satu','一人','hitori','satu orang'],['二','ni','futa(tsu)','dua','二人','futari','dua orang'],['三','san','mit(tsu)','tiga','三月','sangatsu','bulan Maret'],['四','shi','yon / yo(ttsu)','empat','四月','shigatsu','bulan April'],['五','go','itsu(tsu)','lima','五月','gogatsu','bulan Mei'],['六','roku','mut(tsu)','enam','六月','rokugatsu','bulan Juni'],['七','shichi','nana(tsu)','tujuh','七月','shichigatsu','bulan Juli'],['八','hachi','yat(tsu)','delapan','八月','hachigatsu','bulan Agustus'],['九','kyuu / ku','kokono(tsu)','sembilan','九月','kugatsu','bulan September'],['十','juu','too','sepuluh','十月','juugatsu','bulan Oktober'],
+['百','hyaku','-','seratus','百円','hyakuen','100 yen'],['千','sen','chi','seribu','千円','sen-en','1.000 yen'],['万','man','-','sepuluh ribu','一万円','ichimanen','10.000 yen'],['円','en','maru(i)','yen','円','en','mata uang Jepang'],
+['日','nichi / jitsu','hi / ka','hari / matahari','日本','nihon','Jepang'],['月','getsu / gatsu','tsuki','bulan','月曜日','getsuyoubi','hari Senin'],['火','ka','hi','api','火曜日','kayoubi','hari Selasa'],['水','sui','mizu','air','水曜日','suiyoubi','hari Rabu'],['木','moku','ki','pohon','木曜日','mokuyoubi','hari Kamis'],['金','kin','kane','emas / uang','金曜日','kinyoubi','hari Jumat'],['土','do','tsuchi','tanah','土曜日','doyoubi','hari Sabtu'],
+['山','san','yama','gunung','富士山','fujisan','Gunung Fuji'],['川','sen','kawa','sungai','小川','ogawa','sungai kecil'],['田','den','ta','sawah','田んぼ','tanbo','sawah'],
+['人','jin / nin','hito','orang','日本人','nihonjin','orang Jepang'],['子','shi','ko','anak','子ども','kodomo','anak-anak'],['女','jo','onna','perempuan','女の人','onna no hito','perempuan'],['男','dan','otoko','laki-laki','男の人','otoko no hito','laki-laki'],
+['大','dai','oo(kii)','besar','大学','daigaku','universitas'],['小','shou','chii(sai)','kecil','小学校','shougakkou','sekolah dasar'],['中','chuu','naka','tengah / dalam','中国','chuugoku','Tiongkok'],['上','jou','ue','atas','上手','jouzu','pandai'],['下','ka','shita','bawah','地下','chika','bawah tanah'],['左','sa','hidari','kiri','左手','hidarite','tangan kiri'],['右','u / yuu','migi','kanan','右手','migite','tangan kanan'],
+['目','moku','me','mata','目','me','mata'],['口','kou','kuchi','mulut','入口','iriguchi','pintu masuk'],['手','shu','te','tangan','手紙','tegami','surat'],['耳','ji','mimi','telinga','耳','mimi','telinga'],['足','soku','ashi','kaki','手足','teashi','tangan dan kaki'],
+['本','hon','moto','buku / asal','本屋','honya','toko buku'],['学','gaku','mana(bu)','belajar','学生','gakusei','pelajar'],['先','sen','saki','lebih dulu / sebelumnya','先生','sensei','guru'],['生','sei','i(kiru) / u(mareru)','hidup / lahir','生まれる','umareru','lahir'],
+['車','sha','kuruma','mobil','電車','densha','kereta listrik'],['天','ten','ame / ama','surga / langit (cuaca)','天気','tenki','cuaca'],['雨','u','ame','hujan','大雨','ooame','hujan deras'],['空','kuu','sora','angkasa / kosong','空港','kuukou','bandara'],['花','ka','hana','bunga','花火','hanabi','kembang api'],['犬','ken','inu','anjing','子犬','koinu','anak anjing']];
+const PAT=[['A は B です','A + wa + B + desu','Menyatakan A adalah B.','わたしは|学生|です。','Watashi wa gakusei desu.','Saya adalah pelajar.'],
+['A は B ではありません','A + wa + B + dewa arimasen','Bentuk bukan.','わたしは|先生|ではありません。','Watashi wa sensei dewa arimasen.','Saya bukan guru.'],
+['～ですか','kalimat + ka','Tambahkan ka di akhir untuk bertanya.','あなたは|学生|ですか。','Anata wa gakusei desu ka.','Apakah Anda pelajar?'],
+['これ / それ / あれ','kore / sore / are','Ini (dekat saya), itu (dekat lawan bicara), itu (jauh).','これは|本|です。','Kore wa hon desu.','Ini adalah buku.'],
+['～をください','benda + o + kudasai','Meminta sesuatu dengan sopan.','みずを|ください。','Mizu o kudasai.','Tolong beri saya air.'],
+['～がすきです','benda + ga + suki desu','Menyatakan suka.','りんごが|すき|です。','Ringo ga suki desu.','Saya suka apel.'],
+['います / あります','~ ga imasu / arimasu','imasu untuk orang dan hewan, arimasu untuk benda.','いぬが|います。','Inu ga imasu.','Ada anjing.'],
+['～ます','kata kerja bentuk sopan','Akhiran sopan untuk kata kerja.','わたしは|ごはんを|たべます。','Watashi wa gohan o tabemasu.','Saya makan nasi.'],
+['～ましょう','kata kerja + mashou','Mengajak: ayo.','いき|ましょう。','Ikimashou.','Ayo pergi.'],
+['～たいです','kata kerja + tai desu','Menyatakan ingin melakukan sesuatu.','みずを|のみたい|です。','Mizu o nomitai desu.','Saya ingin minum air.'],
+['いくらですか','~ wa ikura desu ka','Menanyakan harga.','これは|いくら|ですか。','Kore wa ikura desu ka.','Berapa harga ini?'],
+['どこですか','~ wa doko desu ka','Menanyakan tempat.','えきは|どこ|ですか。','Eki wa doko desu ka.','Di mana stasiun?'],
+['～ませんか','kata kerja + masen ka','Menawarkan atau mengajak dengan halus.','コーヒーを|のみ|ませんか。','Koohii o nomimasen ka.','Maukah minum kopi?']];
+const sub=(m,k,o)=>{const s=mk('div','seg');m.appendChild(s);seg(s,o,ST.sub[k],v=>{ST.sub[k]=v;render()});return ST.sub[k]};
+function vHuruf(m){const t=sub(m,'huruf',[['tabel','Tabel'],['tulis','Tulis'],['tebak','Tebak'],['dengar','Dengar']]);({tabel:vTabel,tulis:vTulis,tebak:vLatihan,dengar:vDengarKana})[t](m)}
+function vTulis(m){const s=mk('div','seg');m.appendChild(s);seg(s,[['h','Hiragana'],['k','Katakana']],ST.sc,v=>{ST.sc=v;ST.wc=null;render()});
+const x=ST.wc=ST.wc||pick(kana('b',ST.sc).filter(Boolean));const w=mk('div','cvw'),g=mk('div','gd',x.c),cv=mk('canvas');cv.width=cv.height=320;w.append(g,cv);m.append(w,mk('div','qs','Bacaan: '+x.r));
+const c=cv.getContext('2d');c.lineWidth=12;c.lineCap='round';c.lineJoin='round';c.strokeStyle=getComputedStyle(document.body).color;let dr=0;
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*320/r.height]};
+cv.onpointerdown=e=>{dr=1;cv.setPointerCapture(e.pointerId);c.beginPath();c.moveTo(...pt(e))};cv.onpointermove=e=>{if(dr){c.lineTo(...pt(e));c.stroke()}};cv.onpointerup=cv.onpointercancel=()=>{dr=0};
+const r2=mk('div','row2'),r3=mk('div','row2');m.append(r2,r3);
+r2.append(btn('Hapus',()=>c.clearRect(0,0,320,320)),btn('Contoh',()=>{g.style.opacity=g.style.opacity==='0'?'.18':'0'}),btn('🔊',()=>speak(x.c)));
+r3.append(btn('Sudah mirip ✔',()=>{P.wr=(P.wr||0)+1;touch();sv('kh_p',P);ST.wc=null;render()}),btn('Huruf lain',()=>{ST.wc=null;render()}));
+m.appendChild(mk('p','hint','Tulis dengan jari mengikuti bayangan huruf. Animasi urutan goresan belum ada.'))}
+function vKanji(m){const t=sub(m,'kanji',[['daftar','Daftar'],['kuis','Kuis']]);
+if(t==='kuis'){const x=pick(KJ),d=[...new Set(KJ.map(k=>k[3]).filter(a=>a!==x[3]))];quiz(m,{p:x[0],s:'Artinya?',o:sh([x[3],...sh(d).slice(0,3)]),a:x[3],say:x[4]});stat(m);return}
+const k=ST.kk,dt=mk('div','card');
+if(k){dt.append(mk('div','big',k[0]),mk('div','ro','ON: '+k[1]+' · KUN: '+k[2]),mk('div','ar',k[3]),mk('div','kj',k[4]+' ('+k[5]+') = '+k[6]));dt.onclick=()=>speak(k[4])}else dt.append(mk('div','hint','Ketuk kanji di bawah untuk melihat bacaan dan contoh.'));
+const g=mk('div','kg');KJ.forEach(x=>{const b=mk('button','kc');b.append(mk('b','',x[0]),mk('small','',x[3].split(' ')[0]));b.onclick=()=>{ST.kk=x;speak(x[4]);render();scrollTo(0,0)};g.appendChild(b)});m.append(dt,g)}
+function vKalimat(m){const t=sub(m,'kalimat',[['pola','Pola'],['susun','Susun'],['frasa','Frasa']]);if(t==='frasa'){vFrasa(m);return}
+if(t==='pola'){PAT.forEach(p=>{const c=mk('div','pb');c.append(mk('b','',p[0]),mk('div','m',p[1]+' · '+p[2]),mk('div','k',p[3].replace(/\|/g,'')),mk('div','m',p[4]+' — '+p[5]));c.onclick=()=>speak(p[3].replace(/\|/g,''));m.appendChild(c)});m.appendChild(mk('p','hint','Ketuk contoh untuk mendengarnya.'));return}
+const p=pick(PAT),parts=p[3].split('|'),items=sh(parts.map(x=>({p:x}))),sel=[];let done=0;
+const an=mk('div','card'),ch=mk('div','row2'),fb=mk('div','fb'),r=mk('div','row2'),nx=btn('Lanjut ▶',()=>render());nx.hidden=true;
+an.style.cssText='min-height:90px;flex-direction:row;flex-wrap:wrap;gap:6px;padding:12px';ch.style.flexWrap='wrap';
+const ds=()=>{an.innerHTML='';sel.forEach(c=>{const b=btn(c.p,()=>{if(done)return;sel.splice(sel.indexOf(c),1);ds()});an.appendChild(b)});ch.innerHTML='';items.filter(c=>!sel.includes(c)).forEach(c=>ch.appendChild(btn(c.p,()=>{if(done)return;sel.push(c);ds()})))};
+r.append(btn('Cek',()=>{if(done||!sel.length)return;done=1;const ok=sel.map(c=>c.p).join('')===parts.join('');rec(ok);fb.textContent=ok?'✅ Benar! '+p[4]:'❌ Yang benar: '+parts.join('')+' ('+p[4]+')';tone(ok);speak(parts.join(''));nx.hidden=false}),nx);
+m.append(mk('div','qs','Susun kalimat: '+p[5]),an,ch,fb,r);ds();stat(m)}
+function vKamus(m){const q=mk('input','fs');q.type='search';q.placeholder='Cari kata (Jepang, romaji, atau Indonesia)';q.value=ST.q;const o=mk('div','lst');m.append(q,o);
+const go=()=>{ST.q=q.value;const s=q.value.trim().toLowerCase();o.innerHTML='';if(!s){o.append(mk('p','hint',W.length+' kata dan '+KJ.length+' kanji tersedia. Ketik untuk mencari.'));return}
+const rs=[];W.forEach(x=>{if([x.k,x.j,x.r,x.a].some(t=>t.toLowerCase().includes(s)))rs.push([x.k+(x.j?'  ('+x.j+')':''),x.r+' · '+x.a,x.k,x])});
+KJ.forEach(x=>{if(x.slice(0,5).some(t=>t.toLowerCase().includes(s)))rs.push([x[0]+'  (kanji)',x[1]+' / '+x[2]+' · '+x[3],x[4]])});
+rs.slice(0,40).forEach(r=>{const it=mk('div','it'),d=mk('div');d.append(mk('div','k',r[0]),mk('div','m',r[1]));it.append(d,btn('🔊',()=>speak(r[2])));if(r[3]&&r[3].c==='Kata saya')it.append(btn('✕',()=>{W.splice(W.indexOf(r[3]),1);CUS.splice(CUS.findIndex(y=>y.id===r[3].id),1);sv('kh_c',CUS);go()}));o.appendChild(it)});
+if(!rs.length)o.append(mk('p','hint','Tidak ada hasil di kamus aplikasi.'));
+const a=mk('a','ib lk','Cari di Jisho.org (bahasa Inggris)');a.href='https://jisho.org/search/'+encodeURIComponent(s);a.target='_blank';a.rel='noopener';a.style.marginTop='8px';o.appendChild(a)};
+q.oninput=go;go();
+const f=mk('div','pb');const i1=mk('input','fs'),i2=mk('input','fs'),i3=mk('input','fs');i1.placeholder='Kata Jepang (hiragana)';i2.placeholder='Romaji';i3.placeholder='Arti';
+f.append(mk('b','','Tambah kata sendiri'),i1,i2,i3,btn('Tambah',()=>{const k=i1.value.trim(),r=i2.value.trim(),a=i3.value.trim();if(!k||!a){toast('Isi kata Jepang dan artinya');return}if(W.some(x=>x.id===k)){toast('Kata ini sudah ada');return}const x={k,r,a,j:'',c:'Kata saya',id:k};W.push(x);CUS.push(x);sv('kh_c',CUS);i1.value=i2.value=i3.value='';toast('Kata ditambahkan');go()}));m.appendChild(f)}
+const NOTE='Informasi per Desember 2026. Aturan bisa berubah, jadi selalu cek sumber resmi di bagian bawah.';
+const INFO={jalur:[
+['Tokutei Ginou / SSW','Visa kerja untuk bidang yang kekurangan tenaga. Syarat umum SSW 1: lulus ujian keterampilan bidangnya dan tes bahasa (JFT-Basic level A2 atau JLPT N4 ke atas). Lulusan Magang Teknis No.2 dibebaskan dari ujian. Tinggal sebagai SSW 1 maksimal 5 tahun. Untuk perawatan lansia ada tes bahasa perawatan tambahan.'],
+['Magang Teknis diganti Ikusei Shuuro','Program Magang Teknis (Ginou Jisshuu) dihapus. Penggantinya Employment for Skill Development (育成就労, Ikusei Shuuro) yang mulai April 2027. Pekerja dilatih sekitar 3 tahun agar mencapai tingkat SSW 1.\nSebelum mulai kerja: bahasa level A1 (misalnya JLPT N5) atau kursus bahasa setara.\nSaat pindah ke SSW 1: ujian keterampilan dan bahasa level A2 (misalnya JLPT N4).\nPindah tempat kerja atas kemauan sendiri dibolehkan dengan syarat tertentu. Rincian tiap bidang masih disusun pemerintah.'],
+['Jalur lain','Ada juga visa untuk tenaga ahli (misalnya Engineer / Specialist in Humanities / International Services) yang biasanya menuntut ijazah dan bahasa lebih tinggi, serta kerja paruh waktu untuk pelajar dengan izin. Syaratnya berbeda-beda, tanyakan ke sumber resmi.'],
+['Cara berangkat dari Indonesia','Gunakan jalur resmi: lowongan lewat Disnaker atau KP2MI, atau perusahaan penempatan (P3MI) berizin, atau melamar langsung ke perusahaan penerima bila skemanya mengizinkan. Pastikan datamu tercatat di sistem resmi (SISKOTKLN) dan kontrak tertulis jelas sebelum berangkat.'],
+['Waspada penipuan','Jangan bayar ke calo atau orang yang menjanjikan berangkat cepat. Biaya penempatan diatur, jadi tanyakan rinciannya ke KP2MI atau Disnaker. Jangan serahkan paspor atau ijazah ke pihak tidak resmi. Simpan salinan kontrak.']],
+tes:[
+['JLPT','Tes bahasa Jepang paling dikenal. Ada 5 tingkat: N5 (paling dasar) sampai N1 (paling tinggi). Menguji kosakata dan tata bahasa, membaca, dan mendengar dengan pilihan ganda. Total nilai 180. Umumnya diadakan dua kali setahun (Juli dan Desember). Hasil keluar sekitar 2 bulan, sertifikat sekitar 3 bulan setelah tes. Untuk SSW 1 dibutuhkan N4 ke atas.'],
+['JFT-Basic','Tes berbasis komputer tentang bahasa Jepang untuk hidup dan kerja sehari-hari. Diadakan sekitar enam kali setahun di Jepang dan luar negeri, hasil keluar di hari yang sama. Skor level A2 (200 poin ke atas) diterima untuk SSW 1. Sejak Agustus 2026 tes ini juga mengukur level A1 dan A2.1, dan bisa dipakai untuk program Ikusei Shuuro.'],
+['JLPT atau JFT-Basic?','JLPT punya banyak tingkat dan sertifikat tingkat N, tapi jadwalnya hanya dua kali setahun. JFT-Basic jadwalnya lebih sering dan hasilnya cepat. Untuk SSW 1 keduanya diterima, pilih sesuai jadwal dan kebutuhanmu.'],
+['Ujian keterampilan','Selain bahasa, tiap bidang punya ujian keterampilan sendiri (misalnya perawatan lansia, restoran, industri makanan, pertanian, konstruksi). Jadwal dan tempatnya berbeda per bidang, cek lewat sumber resmi atau lembaga pelatihan terdaftar.'],
+['Belajar dengan aplikasi ini','Hafalkan huruf, kosakata, kanji, dan pola kalimat di sini, lalu coba Tes mini di tab Uji. Aplikasi ini hanya untuk latihan dan tidak mengeluarkan sertifikat resmi.'],
+['Materi acuan','Japan Foundation menyediakan buku Irodori: Japanese for Life in Japan (Starter A1, Elementary 1 dan 2 A2) yang dipakai sebagai acuan belajar untuk JFT-Basic.']],
+tips:[
+['Tepat waktu','Di Jepang ketepatan waktu sangat dihargai. Biasakan datang 5 sampai 10 menit lebih awal.'],
+['Hou-Ren-Sou (報連相)','Laporan (報告 houkoku), kabar atau koordinasi (連絡 renraku), dan konsultasi (相談 soudan). Lapor cepat dan bertanya kalau belum paham adalah kebiasaan kerja yang penting.'],
+['Ucapan di tempat kerja','おはようございます (selamat pagi), お疲れ様です (antar rekan kerja), よろしくお願いします, わかりました, すみません. Latih semuanya di kosakata Kerja dan Frasa kerja.'],
+['Hak dasar pekerja','Pekerja asing dilindungi hukum ketenagakerjaan Jepang, termasuk upah minimum, batas jam kerja, dan lembur yang dibayar. Simpan kontrak dan slip gaji. Kalau ada masalah, hubungi KBRI Tokyo atau lembaga bantuan resmi.'],
+['Dokumen penting','Paspor, kartu izin tinggal (在留カード), kontrak kerja, rekening bank, serta asuransi kesehatan dan pensiun. Paspor dan kartu izin tinggalmu sebaiknya tidak ditahan oleh perusahaan atau agen.'],
+['Darurat','Di Jepang, 119 untuk ambulans dan pemadam kebakaran, 110 untuk polisi. Hafalkan: たすけて (tolong), 救急車, 病院, 警察.']]};
+const LINKS=[['KP2MI (penempatan pekerja migran)','https://kp2mi.go.id'],['JFT-Basic (Japan Foundation)','https://www.jpf.go.jp/jft-basic/'],['JLPT resmi','https://www.jlpt.jp'],['SSW (Kemlu Jepang)','https://www.mofa.go.jp/mofaj/ca/fna/ssw/us/introduction/index.html']];
+function genMix(){const t=pick(['k','v','j']);if(t==='k')return genKana();if(t==='v')return genVocab(W);const x=pick(KJ),d=[...new Set(KJ.map(k=>k[3]).filter(a=>a!==x[3]))];return{p:x[0],s:'Artinya?',o:sh([x[3],...sh(d).slice(0,3)]),a:x[3],say:x[4]}}
+function cert(m,name,sc){const c=document.createElement('canvas');c.width=1000;c.height=700;const x=c.getContext('2d');x.fillStyle='#fff8f3';x.fillRect(0,0,1000,700);x.strokeStyle='#c2307a';x.lineWidth=12;x.strokeRect(24,24,952,652);x.strokeStyle='#ffb627';x.lineWidth=4;x.strokeRect(44,44,912,612);
+const im=new Image();const fin=()=>{x.textAlign='center';x.fillStyle='#2a2320';x.font='bold 48px sans-serif';x.fillText('SERTIFIKAT LATIHAN',500,290);x.font='26px sans-serif';x.fillText('KIRANA HIKARI · Belajar Bahasa Jepang',500,330);x.fillText('diberikan kepada',500,400);x.font='bold 56px sans-serif';x.fillStyle='#c2307a';x.fillText(name,500,470);x.fillStyle='#2a2320';x.font='26px sans-serif';x.fillText('Skor tes mini: '+sc+' / 10  ·  '+iso(),500,530);x.font='italic 20px sans-serif';x.fillStyle='#8c7d74';x.fillText('Sertifikat latihan dari aplikasi, bukan sertifikat resmi JLPT atau JFT-Basic.',500,610);
+const u=c.toDataURL('image/png'),img=document.createElement('img');img.src=u;img.style.cssText='width:100%;border-radius:12px;margin-top:10px';const a=mk('a','ib lk','Unduh gambar');a.href=u;a.download='sertifikat-latihan.png';a.style.marginTop='8px';m.append(img,a,mk('p','hint','Kalau tombol unduh tidak jalan, tekan lama gambar lalu simpan.'))};
+im.onload=()=>{x.drawImage(im,430,70,140,140);fin()};im.onerror=fin;im.src=LOGO}
+function vSim(m){const s=ST.sim;
+if(!s){const c=mk('div','pb');c.append(mk('b','','Tes mini (10 soal)'),mk('div','m','Campuran huruf, kosakata, dan kanji. Ini latihan, bukan tes resmi JLPT atau JFT-Basic.\nSkor terbaik: '+(P.simBest||0)+' / 10'));m.append(c,btn('Mulai tes mini',()=>{ST.sim={i:0,ok:0};render()},'ib lk'));return}
+if(s.i>=10){const c=mk('div','pb');c.append(mk('b','','Hasil: '+s.ok+' / 10'),mk('div','m',s.ok>=8?'Bagus sekali! Pertahankan latihanmu.':s.ok>=6?'Cukup baik. Ulangi materi yang masih salah.':'Terus berlatih. Ulangi huruf dan kosakata dasar.'));m.appendChild(c);
+if(s.ok>=7){const nm=mk('input','fs');nm.placeholder='Nama untuk sertifikat latihan';nm.value=P.nm||'';m.append(nm,btn('Buat sertifikat latihan',()=>{P.nm=nm.value.trim();sv('kh_p',P);cert(m,P.nm||'Peserta',s.ok)},'ib lk'))}
+m.appendChild(btn('Ulangi tes',()=>{ST.sim=null;render()},'ib lk'));return}
+m.appendChild(mk('div','st','Soal '+(s.i+1)+' / 10'));quiz(m,Object.assign(genMix(),{cb:ok=>{s.i++;if(ok)s.ok++;if(s.i>=10&&s.ok>(P.simBest||0)){P.simBest=s.ok;sv('kh_p',P)}}}))}
+Object.assign(INFO,{
+budaya:[
+['Salam dan membungkuk','Membungkuk (お辞儀 ojigi) dipakai untuk memberi salam, berterima kasih, dan meminta maaf. Makin dalam bungkukannya, makin besar rasa hormatnya.'],
+['Melepas sepatu','Di rumah, banyak tempat kerja kecil, sekolah, dan penginapan, sepatu dilepas di 玄関 (genkan). Pakai sandal dalam ruangan, dan lepas sandal sebelum masuk ruangan beralas tatami.'],
+['Etiket makan','Ucapkan いただきます sebelum makan dan ごちそうさまでした setelah makan. Jangan menancapkan sumpit tegak di nasi dan jangan mengoper makanan dari sumpit ke sumpit, karena mengingatkan pada upacara kematian.'],
+['Tidak ada tip','Pada umumnya tidak ada kebiasaan memberi tip di restoran, taksi, atau penginapan. Pelayanan sudah termasuk.'],
+['Sampah dipilah ketat','Sampah dipisah (terbakar, plastik, botol, kaleng, dan lainnya) dan dibuang pada hari serta tempat yang ditentukan. Aturan berbeda di tiap kota, tanyakan ke perusahaan atau pengelola tempat tinggal.'],
+['Di kereta dan tempat umum','Antre dengan rapi, bicara pelan, dan ponsel dalam mode senyap. Menelepon di dalam kereta dianggap tidak sopan.'],
+['Onsen (pemandian air panas)','Bersihkan badan dulu sebelum masuk bak. Handuk kecil tidak dimasukkan ke air. Sebagian onsen melarang pengunjung bertato, aturannya berbeda di tiap tempat.'],
+['Tatemae dan honne','Tatemae (建前) adalah sikap yang ditunjukkan di depan orang, honne (本音) perasaan yang sebenarnya. Penolakan sering disampaikan halus, misalnya dengan kata sulit atau akan dipertimbangkan.'],
+['Senpai dan kouhai','Hubungan senior (先輩) dan junior (後輩) penting di sekolah dan tempat kerja. Bicara dengan bahasa sopan (敬語 keigo) kepada atasan dan orang yang lebih senior.'],
+['Omotenashi','おもてなし adalah semangat melayani tamu dengan sepenuh hati dan memikirkan kebutuhan orang sebelum diminta.'],
+['Musim dan hari besar','Hanami (melihat bunga sakura) sekitar Maret sampai April. Golden Week akhir April sampai awal Mei. Obon sekitar Agustus. Tahun baru (お正月) adalah libur terbesar dan anak-anak biasanya menerima uang お年玉.'],
+['Bagi Muslim di Jepang','Makanan halal dan tempat salat makin mudah ditemukan di kota besar, tapi tidak sebanyak di Indonesia. Periksa bahan seperti mirin, sake, gelatin, dan lemak babi. Banyak komunitas dan masjid, salah satunya Tokyo Camii. Tanyakan juga ke perusahaan soal waktu dan tempat salat.']],
+beasiswa:[
+['Beasiswa pemerintah Jepang (MEXT / Monbukagakusho)','Beasiswa dari pemerintah Jepang. Program: Research Student (S2/S3 atau peneliti, usia di bawah 35 tahun), Undergraduate atau Gakubu (S1, untuk lulusan SMA/SMK), Kosen (politeknik teknologi), Senshu (sekolah vokasi), Teacher Training, Japanese Studies, dan Young Leaders.\nPenerima umumnya mendapat biaya kuliah, tunjangan bulanan, tiket pesawat pulang-pergi, dan bebas biaya visa pelajar. Program S1, Kosen, dan Senshu biasanya diawali sekitar 1 tahun belajar bahasa Jepang.'],
+['Jalur pendaftaran','Ada dua jalur: Rekomendasi Kedutaan Besar (daftar dan seleksi lewat Kedutaan Besar Jepang di Jakarta) dan Rekomendasi Universitas (langsung ke universitas di Jepang).\nSeleksi lewat Kedutaan: berkas, ujian tulis, lalu wawancara. Ujian tulis di Jakarta atau Konsulat Jenderal Jepang di Surabaya, Medan, Makassar, dan Denpasar.\nContoh mata ujian: Kosen (bahasa Jepang, Inggris, matematika, fisika/kimia), Senshu (bahasa Jepang, Inggris, matematika).\nTidak boleh mendaftar Research Student, Gakubu, Kosen, dan Senshu sekaligus, pilih salah satu.'],
+['Kapan dibuka?','Pengumuman biasanya terbit sekitar April untuk keberangkatan tahun berikutnya (program 2027 diumumkan April 2026). Tenggat berkas ketat, jadi pantau situs Kedutaan Besar Jepang sejak awal tahun dan siapkan dokumen lebih dulu.'],
+['Beasiswa lain','LPDP (Indonesia) membiayai studi S2 dan S3 di luar negeri, termasuk Jepang. Portal Study in Japan memuat info kuliah dan beasiswa di Jepang, termasuk dari universitas dan lembaga lain. Syarat, kuota, dan jadwal berubah tiap tahun, jadi cek situs resmi masing-masing.'],
+['Kontak bagian pendidikan','Kedutaan Besar Jepang, Bagian Informasi dan Kebudayaan (Pendidikan): telp (021) 3192-4308, email beasiswa@dj.mofa.go.jp.'],
+['Waspada','Pendaftaran MEXT hanya lewat Kedutaan Besar Jepang atau universitas di Jepang. Jangan bayar kepada pihak yang menjanjikan pasti lolos.']],
+kontak:[
+['Cek PT penempatan (P3MI) yang resmi','Tidak ada peringkat resmi 10 besar, jadi aplikasi ini sengaja tidak menyebut nama perusahaan agar tidak menyesatkan. Izin perusahaan bisa dicabut atau dikenai sanksi (beberapa terjadi di tahun 2026), jadi nama besar pun harus dicek ulang.\n1. Cari nama perusahaan di menu Daftar P3MI (SISKOP2MI / KP2MI). Cocokkan nama, alamat, dan nomor SIP3MI.\n2. Datangi kantornya langsung. Waspada yang hanya bisa dihubungi lewat WhatsApp.\n3. Minta rincian biaya dan kontrak tertulis sebelum membayar atau tanda tangan.\n4. Pastikan negara tujuan dan lowongannya terdaftar resmi.\n5. Perhatikan pengumuman akreditasi dan sanksi dari KP2MI.\n6. Bedakan P3MI (penempatan) dengan LPK (kursus atau pelatihan). LPK tidak otomatis boleh memberangkatkan.\n7. Jangan serahkan paspor, ijazah, atau uang kepada calo.'],
+['Kedutaan Besar Jepang di Indonesia','Jl. M.H. Thamrin No. 24, Jakarta Pusat 10350 (samping Plaza Indonesia).\nBagian Informasi dan Kebudayaan (Pendidikan): telp (021) 3192-4308, email beasiswa@dj.mofa.go.jp.\nSitus: id.emb-japan.go.jp. Cek jam layanan dan prosedur di situs resmi sebelum datang.'],
+['Konsulat Jenderal Jepang','Ada di Surabaya, Medan, Makassar, dan Denpasar. Cari alamat dan kontaknya di situs Kedutaan Besar Jepang.'],
+['KBRI Tokyo (Kedutaan Besar RI di Jepang)','5-2-9 Higashi-Gotanda, Shinagawa-ku, Tokyo 141-0022. Ada juga KJRI Osaka. Simpan nomor resmi KBRI dari situs Kemlu (kemlu.go.id) di HP sebelum berangkat, dan cek ulang alamat di situs resmi karena bisa berubah.'],
+['KP2MI','Kementerian Pelindungan Pekerja Migran Indonesia: pusat informasi penempatan dan pelindungan. Tanyakan juga ke BP3MI atau Disnaker terdekat.'],
+['Nomor darurat di Jepang','110 untuk polisi. 119 untuk ambulans dan pemadam kebakaran.']]});
+const LK={KP:['KP2MI','https://kp2mi.go.id'],JFT:['JFT-Basic (Japan Foundation)','https://www.jpf.go.jp/jft-basic/'],JLPT:['JLPT resmi','https://www.jlpt.jp'],SSW:['SSW (Kemlu Jepang)','https://www.mofa.go.jp/mofaj/ca/fna/ssw/us/introduction/index.html'],EMB:['Kedutaan Besar Jepang di Indonesia','https://www.id.emb-japan.go.jp'],SIJ:['Study in Japan: beasiswa MEXT','https://www.studyinjapan.go.jp/id/planning/scholarships/mext-scholarships/'],LPDP:['LPDP','https://lpdp.kemenkeu.go.id'],M1:['Peta: Kedutaan Besar Jepang, Jakarta','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Embassy of Japan, Jl. M.H. Thamrin No. 24, Jakarta')],M2:['Peta: KBRI Tokyo','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Embassy of Indonesia, 5-2-9 Higashi-Gotanda, Shinagawa-ku, Tokyo')]};
+const LT={jalur:['KP','SSW'],tes:['JFT','JLPT'],tips:['KP'],beasiswa:['SIJ','EMB','LPDP'],kontak:['KP','EMB','M1','M2']};
+const GL=[['Konbini','コンビニ','minimarket buka 24 jam'],['Genkan','玄関','pintu masuk tempat melepas sepatu'],['Hanko','判子','stempel nama untuk dokumen'],['Zairyuu Card','在留カード','kartu izin tinggal'],['My Number','マイナンバー','nomor identitas pajak dan jaminan sosial'],['Nenkin','年金','dana pensiun'],['Kenkou Hoken','健康保険','asuransi kesehatan'],['Shakai Hoken','社会保険','jaminan sosial pekerja'],['Zeikin','税金','pajak'],['Gekkyuu','月給','gaji bulanan'],['Bonasu','ボーナス','bonus (umumnya musim panas dan dingin)'],['Zangyou','残業','lembur'],['Yuukyuu','有給休暇','cuti berbayar'],['Shain','社員','karyawan perusahaan'],['Seishain','正社員','karyawan tetap'],['Arubaito','アルバイト','kerja paruh waktu'],['Shachou','社長','direktur utama'],['Buchou','部長','kepala departemen'],['Kachou','課長','kepala seksi'],['Senpai','先輩','senior'],['Kouhai','後輩','junior'],['Genba','現場','lokasi kerja / lapangan'],['Kenshuu','研修','pelatihan'],['Keigo','敬語','bahasa hormat'],['Tatemae','建前','sikap di depan orang'],['Honne','本音','perasaan yang sebenarnya'],['Jishin','地震','gempa bumi'],['Hinan','避難','evakuasi'],['Shinkansen','新幹線','kereta cepat'],['Manshon','マンション','apartemen'],['Shikikin','敷金','uang jaminan sewa'],['Reikin','礼金','uang terima kasih ke pemilik sewa'],['Gaikokujin','外国人','orang asing']];
+function vIstilah(m){const t=sub(m,'istilah',[['daftar','Daftar'],['kuis','Kuis']]);
+if(t==='kuis'){const x=pick(GL),d=[...new Set(GL.map(g=>g[2]).filter(a=>a!==x[2]))];quiz(m,{p:x[0],s:x[1],o:sh([x[2],...sh(d).slice(0,3)]),a:x[2],say:x[1]});stat(m);return}
+const q=mk('input','fs');q.type='search';q.placeholder='Cari istilah';q.value=ST.gq;const o=mk('div');m.append(q,o);
+const go=()=>{ST.gq=q.value;const s=q.value.trim().toLowerCase();o.innerHTML='';GL.filter(g=>g.some(t=>t.toLowerCase().includes(s))).forEach(g=>{const c=mk('div','pb');c.append(mk('b','',g[0]+'  '+g[1]),mk('div','m',g[2]));c.onclick=()=>speak(g[1]);o.appendChild(c)})};q.oninput=go;go()}
+const PHR=[['Perkenalan',[['はじめまして','hajimemashite','salam kenal (pertama bertemu)'],['わたしはインドネシアからきました','watashi wa Indoneshia kara kimashita','saya datang dari Indonesia'],['にほんごがすこしわかります','nihongo ga sukoshi wakarimasu','saya sedikit mengerti bahasa Jepang'],['えいごをはなせますか','eigo o hanasemasu ka','bisa berbahasa Inggris?']]],
+['Restoran',[['メニューをください','menyuu o kudasai','minta menu'],['これをください','kore o kudasai','saya minta yang ini'],['おすすめはなんですか','osusume wa nan desu ka','apa rekomendasinya?'],['ぶたにくははいっていますか','butaniku wa haitte imasu ka','apakah ada daging babi di dalamnya?'],['おみずをください','omizu o kudasai','minta air putih'],['もちかえりでおねがいします','mochikaeri de onegaishimasu','tolong dibungkus untuk dibawa pulang'],['おかんじょうをおねがいします','okanjou o onegaishimasu','tolong bonnya'],['おいしかったです','oishikatta desu','tadi enak']]],
+['Belanja',[['いくらですか','ikura desu ka','berapa harganya?'],['たかいですね','takai desu ne','mahal ya'],['カードはつかえますか','kaado wa tsukaemasu ka','bisa pakai kartu?'],['ふくろはいりません','fukuro wa irimasen','tidak perlu kantong'],['ちょっとみているだけです','chotto mite iru dake desu','saya hanya melihat-lihat'],['レシートをください','reshiito o kudasai','minta struknya']]],
+['Transportasi',[['えきはどこですか','eki wa doko desu ka','stasiun di mana?'],['このでんしゃは〜にいきますか','kono densha wa ... ni ikimasu ka','apakah kereta ini menuju ...?'],['のりかえはどこですか','norikae wa doko desu ka','transitnya di mana?'],['つぎのえきはなんですか','tsugi no eki wa nan desu ka','stasiun berikutnya apa?'],['みちにまよいました','michi ni mayoimashita','saya tersesat']]],
+['Kesehatan',[['ぐあいがわるいです','guai ga warui desu','saya kurang sehat'],['あたまがいたいです','atama ga itai desu','kepala saya sakit'],['おなかがいたいです','onaka ga itai desu','perut saya sakit'],['ねつがあります','netsu ga arimasu','saya demam'],['くすりがほしいです','kusuri ga hoshii desu','saya butuh obat'],['アレルギーがあります','arerugii ga arimasu','saya punya alergi'],['びょういんはどこですか','byouin wa doko desu ka','rumah sakit di mana?']]],
+['Darurat',[['たすけてください','tasukete kudasai','tolong saya'],['きゅうきゅうしゃをよんでください','kyuukyuusha o yonde kudasai','tolong panggil ambulans'],['けいさつをよんでください','keisatsu o yonde kudasai','tolong panggil polisi'],['ここはどこですか','koko wa doko desu ka','ini di mana?'],['にほんごがわかりません','nihongo ga wakarimasen','saya tidak mengerti bahasa Jepang'],['じしんです','jishin desu','ada gempa']]]];
+const CAL=[['Januari',['Tahun Baru (お正月): libur beberapa hari di awal bulan','Seijin no Hi (成人の日): Senin kedua bulan Januari']],['Februari',['Setsubun (節分): sekitar 3 Februari','Hari Pendirian Negara: 11 Februari','Ulang Tahun Kaisar: 23 Februari']],['Maret',['Hinamatsuri (ひな祭り): 3 Maret','Hari Ekuinoks Musim Semi: sekitar 20 sampai 21 Maret','Sakura mulai mekar di sebagian wilayah']],['April',['Tahun ajaran dan tahun kerja baru dimulai 1 April','Hanami: melihat bunga sakura','Showa Day 29 April, awal Golden Week']],['Mei',['Golden Week: sekitar 29 April sampai 5 Mei','Hari Konstitusi 3 Mei, Hari Hijau 4 Mei, Hari Anak 5 Mei']],['Juni',['Tsuyu (梅雨): musim hujan, sekitar Juni sampai pertengahan Juli']],['Juli',['Tanabata (七夕): 7 Juli','Umi no Hi (Hari Laut): Senin ketiga Juli','Sebagian perusahaan membayar bonus musim panas']],['Agustus',['Yama no Hi (Hari Gunung): 11 Agustus','Obon (お盆): sekitar 13 sampai 16 Agustus, banyak perusahaan libur','Festival kembang api (花火大会) di berbagai kota']],['September',['Keirou no Hi (Hari Penghormatan Lansia): Senin ketiga September','Hari Ekuinoks Musim Gugur: sekitar 22 sampai 23 September']],['Oktober',['Sports Day (スポーツの日): Senin kedua Oktober','Daun musim gugur (紅葉) mulai berwarna di wilayah utara dan pegunungan']],['November',['Hari Kebudayaan: 3 November','Shichi-Go-San (七五三): 15 November','Hari Syukur Kerja: 23 November']],['Desember',['Oomisoka (大晦日): 31 Desember, malam tahun baru','Libur akhir tahun perusahaan biasanya sekitar 29 Desember sampai 3 Januari','Natal bukan hari libur nasional']]];
+const QB=[['Apa yang diucapkan sebelum makan?','いただきます',['ごちそうさまでした','おはよう','さようなら'],'いただきます'],['Apa yang diucapkan setelah makan?','ごちそうさまでした',['いただきます','こんばんは','すみません'],'ごちそうさまでした'],['Nomor darurat Jepang untuk ambulans dan pemadam kebakaran?','119',['110','112','911']],['Nomor darurat Jepang untuk polisi?','110',['119','112','999']],['Apakah memberi tip lazim di restoran Jepang?','Tidak, pelayanan sudah termasuk',['Ya, wajib 10 persen','Ya, wajib 20 persen','Hanya untuk orang asing']],['Apa yang dilakukan di genkan?','Melepas sepatu',['Memasak','Mandi','Menerima tamu dengan sepatu']],['Hou-Ren-Sou singkatan dari?','Laporan, kabar, konsultasi',['Libur, rapat, sumpah','Kerja, istirahat, pulang','Hormat, rapi, sopan']],['Tingkat JLPT paling dasar?','N5',['N1','N3','N2']],['Tingkat JLPT paling tinggi?','N1',['N5','N4','N3']],['Salah satu syarat bahasa SSW 1?','JLPT N4 atau JFT-Basic A2',['JLPT N1 saja','Tanpa tes bahasa','JLPT N5 saja']],['Nama sistem baru pengganti Magang Teknis yang mulai April 2027?','Ikusei Shuuro',['Tokutei Ginou','Working Holiday','Gakubu']],['Kegiatan melihat bunga sakura disebut?','Hanami',['Obon','Tanabata','Setsubun']],['Libur panjang akhir April sampai awal Mei?','Golden Week',['Obon','Oshougatsu','Tsuyu']],['お疲れ様です biasanya diucapkan kepada siapa?','Rekan kerja',['Hanya kepada tamu asing','Hanya kepada anak kecil','Hewan peliharaan']],['Apa itu hanko?','Stempel nama',['Kartu transportasi','Pajak','Kereta cepat']],['Apa itu zairyuu card?','Kartu izin tinggal',['Kartu kredit','Kartu pelajar','Kartu kereta']],['Menancapkan sumpit tegak di nasi sebaiknya?','Dihindari, mengingatkan upacara kematian',['Dilakukan saat makan bersama','Tanda sopan','Tanda kenyang']],['Tatemae adalah?','Sikap yang ditunjukkan di depan orang',['Perasaan yang sebenarnya','Kereta cepat','Uang jaminan sewa']],['Kedutaan Besar Jepang di Jakarta berada di jalan?','Jl. M.H. Thamrin',['Jl. Gatot Subroto','Jl. H.R. Rasuna Said','Jl. Kuningan Barat']],['Beasiswa pemerintah Jepang disebut juga?','MEXT / Monbukagakusho',['JASSO saja','JLPT','SSW']]];
+function genQB(){const x=pick(QB);return{p:x[0],s:'',o:sh([x[1],...x[2]]),a:x[1],say:x[3]||''}}
+function vDengarKana(m){quiz(m,Object.assign(genKana(),{p:'🔊',s:'Dengarkan, lalu pilih bacaannya',auto:1}));stat(m)}
+function vFrasa(m){const c=mk('select');['Semua',...PHR.map(x=>x[0])].forEach(n=>{const o=mk('option','',n);o.value=n;c.appendChild(o)});c.value=ST.pc||'Semua';c.onchange=()=>{ST.pc=c.value;render()};m.appendChild(c);
+PHR.forEach(([n,l])=>{if(c.value!=='Semua'&&c.value!==n)return;m.appendChild(mk('p','hint',n));l.forEach(x=>{const d=mk('div','pb');d.append(mk('b','',x[0]),mk('div','m',x[1]+'\n'+x[2]));d.onclick=()=>speak(x[0].replace(/〜/g,''));m.appendChild(d)})});m.appendChild(mk('p','hint','Ketuk frasa untuk mendengarnya.'))}
+function vKal(m){const n=new Date().getMonth();CAL.forEach(([b,l],i)=>{const c=mk('div',i===n?'pb cur':'pb');c.append(mk('b','',b+(i===n?' (bulan ini)':'')),mk('div','m',l.join('\n')));m.appendChild(c)});m.appendChild(mk('p','hint','Hari libur yang jatuh pada Senin tertentu berubah tanggalnya tiap tahun. Cek kalender resmi tahun berjalan, dan ingat tiap perusahaan punya kalender libur sendiri.'))}
+const GJ=ld('kh_g',{});
+function vGaji(m){const F=[['g','Gaji kotor per bulan (yen)',200000],['asu','Potongan asuransi dan pensiun (%)',15],['pjk','Pajak penghasilan dan daerah (%)',5],['sewa','Sewa atau asrama (yen)',30000],['mkn','Makan (yen)',30000],['ut','Listrik, air, gas, internet (yen)',12000],['tr','Transportasi (yen)',8000],['hp','Ponsel (yen)',3000],['ln','Lain-lain (yen)',10000],['kurs','Kurs: Rp per 1 yen (isi kurs hari ini)',100]];
+const out=mk('div','out'),els={};m.appendChild(mk('p','hint','Perkiraan kasar. Angka awal hanya contoh, ganti sesuai kondisimu. Potongan asli bergantung pada gaji, usia, dan wilayah, dan pajak daerah umumnya baru ditagih mulai tahun berikutnya.'));
+const fy=n=>'¥'+Math.round(n).toLocaleString('id-ID'),fr=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const calc=()=>{const v={};F.forEach(([id])=>{v[id]=parseFloat(els[id].value);GJ[id]=els[id].value});sv('kh_g',GJ);out.innerHTML='';if(F.some(([id])=>!isFinite(v[id]))){out.textContent='Isi semua kolom';return}
+const net=v.g*(1-(v.asu+v.pjk)/100),cost=v.sewa+v.mkn+v.ut+v.tr+v.hp+v.ln,left=net-cost;
+[['Gaji bersih',fy(net)],['Total biaya hidup',fy(cost)],['Sisa per bulan',fy(left)],['Sisa per bulan (rupiah)',fr(left*v.kurs)],['Sisa per tahun (rupiah)',fr(left*v.kurs*12)]].forEach(r=>{const d=mk('div','or');d.append(mk('span','',r[0]),mk('b','',r[1]));out.appendChild(d)})};
+F.forEach(([id,lb,df])=>{const l=mk('label','rw');l.append(lb);const e=document.createElement('input');e.type='number';e.inputMode='decimal';e.value=GJ[id]!==undefined?GJ[id]:df;e.oninput=calc;els[id]=e;l.appendChild(e);m.appendChild(l)});m.appendChild(out);calc()}
+const todayN=()=>(P.log||{})[iso()]||0;
+const weekDays=()=>{let n=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);if((P.log||{})[iso(d)])n++}return n};
+function bn(){const d=mk('div','bn'),n=todayN(),w=weekDays();d.append(mk('span','','Target hari ini '+Math.min(n,S.tgtD)+'/'+S.tgtD+(n>=S.tgtD?' ✓':'')+' · Minggu ini '+w+'/'+S.tgtW+' hari'));const b=mk('div','bar'),i=mk('i');i.style.width=Math.min(100,Math.round(n/S.tgtD*100))+'%';b.appendChild(i);d.appendChild(b);d.onclick=()=>{ST.scr='maju';render()};return d}
+function vKerja(m){const t=sub(m,'kerja',[['jalur','Jalur'],['tes','Tes'],['tips','Tips'],['uji','Uji'],['budaya','Budaya'],['kuisb','Kuis budaya'],['istilah','Istilah'],['kalender','Kalender'],['gaji','Gaji'],['beasiswa','Beasiswa'],['kontak','Kontak']]);
+const sg=m.lastChild;sg.style.cssText='overflow-x:auto;flex-wrap:nowrap';[...sg.children].forEach(b=>b.style.cssText='flex:0 0 auto;padding:0 14px;min-width:0');
+if(t==='uji'){vSim(m);return}if(t==='istilah'){vIstilah(m);return}if(t==='kalender'){vKal(m);return}if(t==='gaji'){vGaji(m);return}
+if(t==='kuisb'){quiz(m,genQB());stat(m);return}
+if(t!=='kontak')m.appendChild(mk('p','hint',NOTE));
+INFO[t].forEach(([a,b])=>{const c=mk('div','pb');c.append(mk('b','',a),mk('div','m',b));m.appendChild(c)});
+if(t==='tips')m.appendChild(btn('Latih kosakata kerja',()=>{ST.scr='kata';ST.vt='kartu';ST.cat='Kerja';render();scrollTo(0,0)},'ib lk'));
+const ls=LT[t]||[];if(ls.length){const l=mk('div','pb');l.appendChild(mk('b','','Sumber resmi'));ls.forEach(k=>{const a=mk('a','',LK[k][0]);a.href=LK[k][1];a.target='_blank';a.rel='noopener';a.style.cssText='display:block;margin-top:6px;color:var(--ac)';l.appendChild(a)});m.appendChild(l)}}
+/* ---- pengaturan ---- */
+function apply(){const r=document.documentElement;if(S.theme==='auto')r.removeAttribute('data-theme');else r.dataset.theme=S.theme;r.style.setProperty('--ac',S.acc);r.style.setProperty('--sz',S.size)}
+function drawAcc(){const w=$('#sAcc');w.innerHTML='';['#e4572e','#2f7de1','#1fa774','#d6457f','#8a5cf5'].forEach(c=>{const b=mk('button',c===S.acc?'on':'');b.style.background=c;b.setAttribute('aria-label','Warna '+c);b.onclick=()=>{S.acc=c;sv('kh_s',S);apply();drawAcc()};w.appendChild(b)})}
+function upd(){const t=encodeURIComponent($('#sMsg').value||'Halo Kirana, saya ingin memberi saran untuk KIRANA HIKARI: ');$('#lMail').href='mailto:Kiranaputrideni@gmail.com?subject='+encodeURIComponent('Saran KIRANA HIKARI')+'&body='+t;$('#lWa').href='https://wa.me/62895320208440?text='+t}
+$('#logo').src=LOGO;$('#ver').textContent=VER;$('#vb').textContent='v'+VER;
+$('#sTheme').value=S.theme;$('#sTheme').onchange=e=>{S.theme=e.target.value;sv('kh_s',S);apply()};
+$('#sSize').value=String(S.size);$('#sSize').onchange=e=>{S.size=parseFloat(e.target.value);sv('kh_s',S);apply()};
+$('#sSnd').checked=S.snd;$('#sSnd').onchange=e=>{S.snd=e.target.checked;sv('kh_s',S)};
+$('#sMsg').oninput=upd;upd();
+$('#bMaju').onclick=()=>{ST.scr='maju';render();scrollTo(0,0)};$('#bSet').onclick=()=>{drawAcc();$('#modal').hidden=false};$('#mClose').onclick=()=>{$('#modal').hidden=true};$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').hidden=true};
+$('#bkSave').onclick=()=>{const b=new Blob([JSON.stringify({v:VER,S,P,CUS})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hikari-cadangan.json';a.click();toast('Cadangan dibuat')};
+$('#bkLoad').onclick=()=>$('#bkFile').click();
+$('#bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.S)Object.assign(S,d.S);if(d.P)Object.assign(P,d.P);if(Array.isArray(d.CUS)){d.CUS.forEach(x=>{if(!W.some(w=>w.id===x.id)){CUS.push(x);W.push(x)}});sv('kh_c',CUS)}sv('kh_s',S);sv('kh_p',P);apply();render();toast('Data dipulihkan')}catch(x){toast('File tidak valid')}};rd.readAsText(f)};
+$('#sTD').value=String(S.tgtD);$('#sTD').onchange=e=>{S.tgtD=parseInt(e.target.value);sv('kh_s',S);render()};
+$('#sTW').value=String(S.tgtW);$('#sTW').onchange=e=>{S.tgtW=parseInt(e.target.value);sv('kh_s',S);render()};
+$('#sRem').value=S.rem;$('#sRem').onchange=e=>{S.rem=e.target.value||'19:00';sv('kh_s',S)};
+$('#bIcs').onclick=()=>{const[hh,mm]=(S.rem||'19:00').split(':'),ds=iso().replace(/-/g,'');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kirana Hikari//ID','BEGIN:VEVENT','UID:hikari-'+ds+'@kirana','DTSTAMP:'+ds+'T000000Z','DTSTART:'+ds+'T'+hh+mm+'00','DURATION:PT15M','RRULE:FREQ=DAILY','SUMMARY:Belajar bahasa Jepang (Kirana Hikari)','BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:Waktunya belajar bahasa Jepang','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const b=new Blob([ics],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pengingat-hikari.ics';a.click();toast('Buka file yang diunduh untuk menambahkannya ke kalender')};
+try{speechSynthesis.getVoices()}catch(e){}
+apply();render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
